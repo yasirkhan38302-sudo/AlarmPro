@@ -1,4 +1,3 @@
-
 package io.github.yasirkhan38302_sudo.twa
 
 import android.content.BroadcastReceiver
@@ -8,7 +7,7 @@ import android.os.Build
 
 class AlarmReceiver : BroadcastReceiver() {
 
-    override fun onReceive(context: Context, intent: Intent) {
+    override fun onReceive(context: Context, intent: Intent?) {
 
         val serviceIntent = Intent(
             context,
