@@ -1,4 +1,3 @@
-
 package io.github.yasirkhan38302_sudo.twa
 
 import android.app.Service
@@ -87,9 +86,16 @@ class AlarmRingingService : Service() {
 
         val sound = RingtoneManager.getDefaultUri(
             RingtoneManager.TYPE_ALARM
+        ) ?: RingtoneManager.getDefaultUri(
+            RingtoneManager.TYPE_NOTIFICATION
         )
 
         ringtone = RingtoneManager.getRingtone(this, sound)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            ringtone?.isLooping = true
+        }
+
         ringtone?.play()
     }
 
@@ -109,6 +115,7 @@ class AlarmRingingService : Service() {
         val manager = getSystemService(
             Context.NOTIFICATION_SERVICE
         ) as NotificationManager
+
         manager.cancel(101)
 
         super.onDestroy()
