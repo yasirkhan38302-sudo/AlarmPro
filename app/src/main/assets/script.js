@@ -135,10 +135,20 @@ alarmList.addEventListener("click", e => {
     const alarm = alarms.find(a => a.id === edit.dataset.edit);
     if (alarm) openForm(alarm);
   }
-  if (del) {
-    alarms = alarms.filter(a => a.id !== del.dataset.delete);
-    saveAlarms(); render(); showToast("Alarm deleted");
+
+
+if (del) {
+  alarms = alarms.filter(a => a.id !== del.dataset.delete);
+
+  if (window.AndroidAlarm) {
+    window.AndroidAlarm.cancelAlarm();
   }
+
+  saveAlarms();
+  render();
+  showToast("Alarm deleted");
+}
+  
   if (toggle) {
     const alarm = alarms.find(a => a.id === toggle.dataset.toggle);
     if (alarm) { alarm.enabled = !alarm.enabled; saveAlarms(); render(); }
