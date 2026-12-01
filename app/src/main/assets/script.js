@@ -97,11 +97,35 @@ $("days").addEventListener("click", e => {
 });
 $("alarmForm").addEventListener("submit", e => {
   e.preventDefault();
-  const item = { id: editingId || String(Date.now()), time: $("alarmTime").value, label: $("alarmLabel").value.trim(), days: selectedDays, enabled: true, lastFired: "" };
+
+  const item = {
+    id: editingId || String(Date.now()),
+    time: $("alarmTime").value,
+    label: $("alarmLabel").value.trim(),
+    days: selectedDays,
+    enabled: true,
+    lastFired: ""
+  };
+
   if (!item.time) return;
-  if (editingId) alarms = alarms.map(a => a.id === editingId ? item : a);
-  else alarms.push(item);
-  saveAlarms(); render(); alarmDialog.close(); showToast("Alarm saved");
+
+  if (editingId) {
+    alarms = alarms.map(a => a.id === editingId ? item : a);
+  } else {
+    alarms.push(item);
+  }
+
+  saveAlarms();
+  render();
+  alarmDialog.close();
+
+  const scheduled = scheduleNativeAlarm(item.time);
+
+  if (scheduled) {
+    showToast("Alarm saved and scheduled");
+  } else {
+    showToast("Saved, but check Android alarm permission");
+  }
 });
 alarmList.addEventListener("click", e => {
   const edit = e.target.closest("[data-edit]");
