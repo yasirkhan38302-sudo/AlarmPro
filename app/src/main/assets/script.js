@@ -8,7 +8,25 @@ let selectedDays = [];
 let ringingId = null;
 let audioContext = null;
 let lastMinuteKey = "";
+function scheduleNativeAlarm(time) {
+  if (!window.AndroidAlarm) {
+    showToast("Native alarm connection not available");
+    return false;
+  }
 
+  const [hours, minutes] = time.split(":").map(Number);
+  const alarmDate = new Date();
+
+  alarmDate.setHours(hours, minutes, 0, 0);
+
+  if (alarmDate.getTime() <= Date.now()) {
+    alarmDate.setDate(alarmDate.getDate() + 1);
+  }
+
+  return window.AndroidAlarm.scheduleAlarm(
+    alarmDate.getTime()
+  );
+}
 function loadAlarms() {
   try { alarms = JSON.parse(localStorage.getItem("alarmProAlarms") || "[]"); }
   catch { alarms = []; }
