@@ -1,7 +1,7 @@
 
 package io.github.yasirkhan38302_sudo.twa
 
-import android.app.BroadcastReceiver
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.app.NotificationChannel
