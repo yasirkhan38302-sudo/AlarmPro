@@ -1,4 +1,3 @@
-
 package io.github.yasirkhan38302_sudo.twa
 
 import android.app.AlarmManager
@@ -9,7 +8,11 @@ import android.os.Build
 
 object AlarmScheduler {
 
+    private const val REQUEST_CODE = 100
+
     fun schedule(context: Context, timeInMillis: Long) {
+
+        if (timeInMillis <= System.currentTimeMillis()) return
 
         val alarmManager = context.getSystemService(
             Context.ALARM_SERVICE
@@ -19,16 +22,14 @@ object AlarmScheduler {
 
         val pendingIntent = PendingIntent.getBroadcast(
             context,
-            100,
+            REQUEST_CODE,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or
                 PendingIntent.FLAG_IMMUTABLE
         )
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            if (!alarmManager.canScheduleExactAlarms()) {
-                return
-            }
+            if (!alarmManager.canScheduleExactAlarms()) return
         }
 
         alarmManager.setExactAndAllowWhileIdle(
@@ -39,20 +40,22 @@ object AlarmScheduler {
     }
 
     fun cancel(context: Context) {
-        val intent = Intent(context, AlarmReceiver::class.java)
-
-        val pendingIntent = PendingIntent.getBroadcast(
-            context,
-            100,
-            intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or
-                PendingIntent.FLAG_IMMUTABLE
-        )
 
         val alarmManager = context.getSystemService(
             Context.ALARM_SERVICE
         ) as AlarmManager
 
+        val intent = Intent(context, AlarmReceiver::class.java)
+
+        val pendingIntent = PendingIntent.getBroadcast(
+            context,
+            REQUEST_CODE,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or
+                PendingIntent.FLAG_IMMUTABLE
+        )
+
         alarmManager.cancel(pendingIntent)
+        pendingIntent.cancel()
     }
 }
