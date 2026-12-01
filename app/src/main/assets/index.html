@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07110f">
+  <title>Alarm Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL WAKE-UP ASSISTANT</p>
+        <h1>Alarm<span>Pro</span></h1>
+      </div>
+      <div class="status-dot" title="App ready"></div>
+    </header>
+
+    <section class="clock-card">
+      <p class="eyebrow">CURRENT TIME</p>
+      <div id="clock" class="clock">--:--</div>
+      <div id="today" class="today">Loading date…</div>
+      <div class="next-alarm">
+        <span class="pulse"></span>
+        <span id="nextAlarmText">No upcoming alarm</span>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow">YOUR SCHEDULE</p>
+        <h2>My Alarms</h2>
+      </div>
+      <button id="addAlarmBtn" class="add-btn" aria-label="Add alarm">＋</button>
+    </section>
+
+    <section id="alarmList" class="alarm-list">
+      <div class="empty-state">
+        <div class="empty-icon">◷</div>
+        <h3>No alarms yet</h3>
+        <p>Tap the + button to create your first alarm.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span class="footer-mark">✦</span>
+      <span>Simple mornings. Better days.</span>
+    </footer>
+  </main>
+
+  <dialog id="alarmDialog">
+    <form id="alarmForm" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">ALARM SETTINGS</p>
+          <h2 id="dialogTitle">New Alarm</h2>
+        </div>
+        <button type="button" id="closeDialog" class="close-btn" aria-label="Close">×</button>
+      </div>
+
+      <label class="field-label" for="alarmTime">Alarm time</label>
+      <input id="alarmTime" type="time" value="07:00" required>
+
+      <label class="field-label" for="alarmLabel">Alarm label</label>
+      <input id="alarmLabel" type="text" maxlength="35" placeholder="e.g. Wake up">
+
+      <p class="field-label">Repeat</p>
+      <div class="days" id="days">
+        <button type="button" data-day="1">M</button>
+        <button type="button" data-day="2">T</button>
+        <button type="button" data-day="3">W</button>
+        <button type="button" data-day="4">T</button>
+        <button type="button" data-day="5">F</button>
+        <button type="button" data-day="6">S</button>
+        <button type="button" data-day="0">S</button>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancelBtn" class="secondary-btn">Cancel</button>
+        <button type="submit" class="primary-btn">Save Alarm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="ringDialog" class="ring-dialog">
+    <div class="ring-content">
+      <div class="ring-icon">◷</div>
+      <p class="eyebrow">ALARM TIME</p>
+      <h2 id="ringTime">07:00</h2>
+      <p id="ringLabel">Wake up</p>
+      <div class="ring-actions">
+        <button id="dismissBtn" class="primary-btn">Dismiss</button>
+        <button id="snoozeBtn" class="secondary-btn">Snooze 5 min</button>
+      </div>
+      <p class="small-note">Keep this page open for this prototype alarm to ring.</p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Service Worker registered"))
+      .catch(error => console.error("Service Worker registration failed:", error));
+  });
+}
+  </script>
+</body>
+</html>
